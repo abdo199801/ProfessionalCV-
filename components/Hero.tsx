@@ -2,10 +2,15 @@
 
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, ArrowRight } from 'lucide-react'
+import { Sparkles, ArrowRight, MessageCircle, Phone } from 'lucide-react'
 
 const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  
+  // WhatsApp phone number
+  const whatsappNumber = '+212714993249' // Remove any spaces or special characters
+  const whatsappMessage = encodeURIComponent('Hello Hicham! I saw your portfolio and would like to discuss opportunities.')
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}` // FIXED: Changed whatappMessage to whatsappMessage
 
   useEffect(() => {
     if (!canvasRef.current) return
@@ -26,7 +31,7 @@ const Hero = () => {
       color: string
     }> = []
 
-    const colors = ['#3B82F6', '#8B5CF6', '#10B981']
+    const colors = ['#3B82F6', '#8B5CF6', '#25D366'] // Added WhatsApp green
 
     for (let i = 0; i < 50; i++) {
       particles.push({
@@ -96,10 +101,24 @@ const Hero = () => {
                 </div>
               </motion.div>
               
-              {/* Badge */}
-              <div className="absolute -bottom-4 -right-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-full shadow-lg">
-                <span className="text-sm font-semibold">Available for Work</span>
-              </div>
+              {/* WhatsApp Badge */}
+              <motion.a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ delay: 0.5, type: "spring" }}
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+                className="absolute -bottom-4 -right-4 bg-gradient-to-r from-[#25D366] to-emerald-600 text-white px-4 py-3 rounded-full shadow-lg hover:shadow-2xl transition-all flex items-center gap-2 group"
+              >
+                <MessageCircle className="w-5 h-5" />
+                <span className="text-sm font-semibold hidden sm:block group-hover:scale-105 transition-transform">
+                  Chat on WhatsApp
+                </span>
+                <span className="text-sm font-semibold sm:hidden">WhatsApp</span>
+              </motion.a>
             </div>
 
             {/* Content */}
@@ -111,7 +130,7 @@ const Hero = () => {
               >
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
                   <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                  <span className="text-sm font-medium">Open for Opportunities</span>
+                  <span className="text-sm font-medium">Available for Immediate Hire</span>
                 </div>
 
                 <h1 className="text-5xl lg:text-6xl font-bold mb-4">
@@ -132,21 +151,53 @@ const Hero = () => {
                   <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    href="#contact"
-                    className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg hover:shadow-xl transition-shadow"
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-gradient-to-r from-[#25D366] to-emerald-600 text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg hover:shadow-xl transition-all group"
                   >
-                    Get in Touch
-                    <ArrowRight className="w-5 h-5" />
+                    <MessageCircle className="w-5 h-5 group-hover:animate-bounce" />
+                    Message on WhatsApp
+                  </motion.a>
+                  
+                  <motion.a
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    href="tel:+212714993249"
+                    className="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 hover:bg-white/20 transition group"
+                  >
+                    <Phone className="w-5 h-5 group-hover:animate-pulse" />
+                    Call Now
                   </motion.a>
                   
                   <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     href="#experience"
-                    className="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/20 transition"
+                    className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg hover:shadow-xl transition-all"
                   >
                     View My Work
+                    <ArrowRight className="w-5 h-5" />
                   </motion.a>
+                </div>
+
+                {/* Phone Number Display */}
+                <div className="mt-6 flex items-center gap-3">
+                  <div className="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-4 py-2 rounded-lg">
+                    <Phone className="w-4 h-4 text-green-400" />
+                    <span className="text-sm font-mono">+212 71 499 3249</span>
+                  </div>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => {
+                      navigator.clipboard.writeText('+212714993249')
+                      // You can add a toast notification here
+                    }}
+                    className="text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded-lg transition"
+                  >
+                    Copy
+                  </motion.button>
                 </div>
               </motion.div>
             </div>
@@ -168,13 +219,35 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + index * 0.1 }}
-              className="text-center"
+              className="text-center group"
             >
-              <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
+              <div className="text-3xl font-bold text-white mb-1 group-hover:scale-110 transition-transform">
+                {stat.value}
+              </div>
               <div className="text-sm text-gray-300">{stat.label}</div>
             </motion.div>
           ))}
         </div>
+
+        {/* WhatsApp Quick Action */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+          className="text-center pt-6 border-t border-white/10"
+        >
+          <p className="text-gray-300 mb-4">Quick Contact via WhatsApp</p>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 bg-gradient-to-r from-[#25D366] to-emerald-600 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-xl transition-all hover:scale-105"
+          >
+            <MessageCircle className="w-5 h-5" />
+            <span>Start a Conversation</span>
+            <span className="text-xs opacity-80">(Usually replies within 1 hour)</span>
+          </a>
+        </motion.div>
       </div>
     </section>
   )
